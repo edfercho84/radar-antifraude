@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Prototipo educativo de prevención del phishing financiero en Colombia." name="description"/>
+<title>Simulador | Radar Antifraude</title>
+<link href="styles.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+<a aria-label="Radar Antifraude, inicio" class="brand" href="index.html"><span class="brand-icon">◈</span><span>RADAR<span class="brand-accent">ANTIFRAUDE</span><small>Laboratorio ciudadano · Prototipo UNAD</small></span></a>
+<button aria-controls="nav" aria-expanded="false" class="menu-toggle" id="menuToggle">☰ <span class="sr-only">Abrir menú</span></button>
+<nav aria-label="Navegación principal" id="nav">
+<a class="nav-link" href="index.html">Inicio</a><a class="nav-link" href="capacitacion.html">Aprender</a><a class="nav-link" href="videos.html">Videos</a><a aria-current="page" class="nav-link active" href="simulador.html">Simulador</a><a class="nav-link" href="evaluacion.html">Evaluación</a><a class="nav-link" href="denuncias.html">Denunciar fraude</a><a class="nav-link" href="encuesta.html">Encuesta</a><a class="nav-link" href="reportes.html">Reportar falla</a><a class="nav-link" href="laboratorio.html">Laboratorio</a>
+</nav>
+</header>
+<main id="contenido"><div class="breadcrumb"><a href="index.html">← Inicio</a><span> / Simulador</span></div>
+
+
+
+
+<section class="section dark-section" id="simulador"><div class="section-heading"><div><span class="kicker lime">02 / EXPERIMENTA</span><h2>¿Fraude o mensaje confiable?</h2><p>Lee cada situación y decide qué harías. Los ejemplos son ficticios.</p></div><span class="pill pill-dark" id="simCounter">Caso 1 de 4</span></div><div class="sim-layout"><div class="message-card"><div class="message-top"><span class="avatar">✉</span><div><strong id="simSender">Mensaje</strong><small id="simChannel">Canal</small></div><span class="message-time">AHORA</span></div><div class="message-body" id="simMessage"></div><div class="message-foot">SIMULACIÓN EDUCATIVA · NO ABRAS ENLACES REALES</div></div><div class="decision-card"><span class="kicker lime">TU DECISIÓN</span><h3>¿Qué harías con este mensaje?</h3><div class="option-stack" id="simOptions"></div><div aria-live="polite" class="feedback" hidden="" id="simFeedback" role="status"></div><button class="btn btn-lime" hidden="" id="simNext">Siguiente caso →</button></div></div></section>
+
+
+
+
+
+<div class="page-next"><a class="btn btn-outline" href="index.html">← Inicio</a><a class="btn btn-primary" href="evaluacion.html">Evaluación →</a></div></main>
+<footer><div class="footer-brand">◈ RADAR ANTIFRAUDE</div><p>Prototipo académico de bajo nivel · Proyecto de Ingeniería I · UNAD · Grupo 429</p><p>Proyecto educativo independiente. Sin afiliación con entidades financieras. No se solicitan datos reales.</p><a href="index.html">Volver al inicio ↑</a></footer>
+<script>
+// YouTube necesita un origen HTTP(S) válido. Desde file:// evitamos el error 153
+// y mostramos una alternativa que siempre puede abrirse en YouTube.
+(function () {
+  const isLocalFile = window.location.protocol === 'file:';
+  document.querySelectorAll('.video-frame').forEach(function (frame) {
+    const player = frame.querySelector('iframe[data-video-id]');
+    const notice = frame.querySelector('.video-local-warning');
+    if (!player) return;
+    if (isLocalFile) {
+      player.hidden = true;
+      if (notice) notice.hidden = false;
+    } else {
+      const videoId = player.getAttribute('data-video-id');
+      player.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId);
+    }
+  });
+})();
+</script>
+</body>
+</html>

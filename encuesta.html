@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Prototipo educativo de prevención del phishing financiero en Colombia." name="description"/>
+<title>Encuesta | Radar Antifraude</title>
+<link href="styles.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+<a aria-label="Radar Antifraude, inicio" class="brand" href="index.html"><span class="brand-icon">◈</span><span>RADAR<span class="brand-accent">ANTIFRAUDE</span><small>Laboratorio ciudadano · Prototipo UNAD</small></span></a>
+<button aria-controls="nav" aria-expanded="false" class="menu-toggle" id="menuToggle">☰ <span class="sr-only">Abrir menú</span></button>
+<nav aria-label="Navegación principal" id="nav">
+<a class="nav-link" href="index.html">Inicio</a><a class="nav-link" href="capacitacion.html">Aprender</a><a class="nav-link" href="videos.html">Videos</a><a class="nav-link" href="simulador.html">Simulador</a><a class="nav-link" href="evaluacion.html">Evaluación</a><a class="nav-link" href="denuncias.html">Denunciar fraude</a><a aria-current="page" class="nav-link active" href="encuesta.html">Encuesta</a><a class="nav-link" href="reportes.html">Reportar falla</a><a class="nav-link" href="laboratorio.html">Laboratorio</a>
+</nav>
+</header>
+<main id="contenido"><div class="breadcrumb"><a href="index.html">← Inicio</a><span> / Encuesta</span></div>
+
+
+
+
+
+
+
+<section aria-labelledby="encuestaTitulo" class="section" id="encuesta">
+<div class="section-heading"><div><span class="kicker">EVALUACIÓN DEL PROTOTIPO</span><h2 id="encuestaTitulo">Cuéntanos tu experiencia.</h2><p>Después de completar el simulador y la evaluación, responde la encuesta de Microsoft Forms para ayudarnos a mejorar la plataforma.</p></div></div>
+<div class="info-panel"><h3>Encuesta de satisfacción y usabilidad</h3><p>La encuesta se abre en Microsoft Forms. Su participación puede servir como evidencia para el informe académico, utilizando únicamente resultados reales y agregados.</p><a class="btn btn-primary" href="https://forms.cloud.microsoft/r/TZsJexm7jW?origin=lprLink" rel="noopener noreferrer" target="_blank">Responder encuesta ↗</a><p class="video-note">Para mostrar la encuesta directamente en esta página se requiere el código de inserción proporcionado por la cuenta propietaria de Microsoft Forms.</p></div>
+</section>
+
+
+<div class="page-next"><a class="btn btn-outline" href="index.html">← Inicio</a><a class="btn btn-primary" href="reportes.html">Reportar falla →</a></div></main>
+<footer><div class="footer-brand">◈ RADAR ANTIFRAUDE</div><p>Prototipo académico de bajo nivel · Proyecto de Ingeniería I · UNAD · Grupo 429</p><p>Proyecto educativo independiente. Sin afiliación con entidades financieras. No se solicitan datos reales.</p><a href="index.html">Volver al inicio ↑</a></footer>
+<script>
+// YouTube necesita un origen HTTP(S) válido. Desde file:// evitamos el error 153
+// y mostramos una alternativa que siempre puede abrirse en YouTube.
+(function () {
+  const isLocalFile = window.location.protocol === 'file:';
+  document.querySelectorAll('.video-frame').forEach(function (frame) {
+    const player = frame.querySelector('iframe[data-video-id]');
+    const notice = frame.querySelector('.video-local-warning');
+    if (!player) return;
+    if (isLocalFile) {
+      player.hidden = true;
+      if (notice) notice.hidden = false;
+    } else {
+      const videoId = player.getAttribute('data-video-id');
+      player.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId);
+    }
+  });
+})();
+</script>
+</body>
+</html>

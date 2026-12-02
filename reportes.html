@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Prototipo educativo de prevención del phishing financiero en Colombia." name="description"/>
+<title>Reportar falla | Radar Antifraude</title>
+<link href="styles.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+<a aria-label="Radar Antifraude, inicio" class="brand" href="index.html"><span class="brand-icon">◈</span><span>RADAR<span class="brand-accent">ANTIFRAUDE</span><small>Laboratorio ciudadano · Prototipo UNAD</small></span></a>
+<button aria-controls="nav" aria-expanded="false" class="menu-toggle" id="menuToggle">☰ <span class="sr-only">Abrir menú</span></button>
+<nav aria-label="Navegación principal" id="nav">
+<a class="nav-link" href="index.html">Inicio</a><a class="nav-link" href="capacitacion.html">Aprender</a><a class="nav-link" href="videos.html">Videos</a><a class="nav-link" href="simulador.html">Simulador</a><a class="nav-link" href="evaluacion.html">Evaluación</a><a class="nav-link" href="denuncias.html">Denunciar fraude</a><a class="nav-link" href="encuesta.html">Encuesta</a><a aria-current="page" class="nav-link active" href="reportes.html">Reportar falla</a><a class="nav-link" href="laboratorio.html">Laboratorio</a>
+</nav>
+</header>
+<main id="contenido"><div class="breadcrumb"><a href="index.html">← Inicio</a><span> / Reportar falla</span></div>
+
+
+
+
+
+
+
+
+<section class="section report-section" id="reportes"><div class="section-heading"><div><span class="kicker">04 / AYÚDANOS A MEJORAR</span><h2>¿Algo no funciona? Repórtalo.</h2><p>Tu reporte nos ayuda a detectar fallas del prototipo. No incluyas información personal.</p></div></div><div class="report-grid"><form class="form-card" id="reportForm"><label for="reportType">Tipo de problema</label><select id="reportType" required=""><option value="">Selecciona una opción</option><option>Video o contenido que no carga</option><option>Botón o enlace que no funciona</option><option>Error en una evaluación</option><option>Problema de visualización</option><option>Otro problema</option></select><label for="reportSection">Sección afectada</label><select id="reportSection" required=""><option value="">Selecciona una sección</option><option>Inicio</option><option>Capacitación</option><option>Videos educativos</option><option>Simulador</option><option>Evaluación</option><option>Reporte de fallas</option></select><label for="reportDetail">Describe lo ocurrido</label><textarea id="reportDetail" maxlength="500" minlength="10" placeholder="Ejemplo: al presionar el botón del módulo 2 no aparece el contenido" required="" rows="4"></textarea><div class="form-footer"><small>Guardado únicamente en este navegador. No se envía a un servidor.</small><button class="btn btn-primary" type="submit">Registrar reporte ↗</button></div><div aria-live="polite" class="feedback" hidden="" id="reportFeedback" role="status"></div></form><aside class="report-aside"><div class="aside-icon">◎</div><h3>Un reporte claro mejora el sistema.</h3><p>Indica dónde ocurrió la falla y qué estabas haciendo. No compartas contraseñas, cédulas ni números de cuentas.</p><div class="note">MODO PROTOTIPO<br/><strong>Almacenamiento local</strong><span>Los reportes se conservan en este navegador y pueden exportarse para las pruebas.</span></div></aside></div></section>
+
+<div class="page-next"><a class="btn btn-outline" href="index.html">← Inicio</a><a class="btn btn-primary" href="laboratorio.html">Laboratorio →</a></div></main>
+<footer><div class="footer-brand">◈ RADAR ANTIFRAUDE</div><p>Prototipo académico de bajo nivel · Proyecto de Ingeniería I · UNAD · Grupo 429</p><p>Proyecto educativo independiente. Sin afiliación con entidades financieras. No se solicitan datos reales.</p><a href="index.html">Volver al inicio ↑</a></footer>
+<script>
+// YouTube necesita un origen HTTP(S) válido. Desde file:// evitamos el error 153
+// y mostramos una alternativa que siempre puede abrirse en YouTube.
+(function () {
+  const isLocalFile = window.location.protocol === 'file:';
+  document.querySelectorAll('.video-frame').forEach(function (frame) {
+    const player = frame.querySelector('iframe[data-video-id]');
+    const notice = frame.querySelector('.video-local-warning');
+    if (!player) return;
+    if (isLocalFile) {
+      player.hidden = true;
+      if (notice) notice.hidden = false;
+    } else {
+      const videoId = player.getAttribute('data-video-id');
+      player.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId);
+    }
+  });
+})();
+</script>
+</body>
+</html>

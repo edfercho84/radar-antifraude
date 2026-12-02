@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Prototipo educativo de prevención del phishing financiero en Colombia." name="description"/>
+<title>Denunciar fraude | Radar Antifraude</title>
+<link href="styles.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+<a aria-label="Radar Antifraude, inicio" class="brand" href="index.html"><span class="brand-icon">◈</span><span>RADAR<span class="brand-accent">ANTIFRAUDE</span><small>Laboratorio ciudadano · Prototipo UNAD</small></span></a>
+<button aria-controls="nav" aria-expanded="false" class="menu-toggle" id="menuToggle">☰ <span class="sr-only">Abrir menú</span></button>
+<nav aria-label="Navegación principal" id="nav">
+<a class="nav-link" href="index.html">Inicio</a><a class="nav-link" href="capacitacion.html">Aprender</a><a class="nav-link" href="videos.html">Videos</a><a class="nav-link" href="simulador.html">Simulador</a><a class="nav-link" href="evaluacion.html">Evaluación</a><a aria-current="page" class="nav-link active" href="denuncias.html">Denunciar fraude</a><a class="nav-link" href="encuesta.html">Encuesta</a><a class="nav-link" href="reportes.html">Reportar falla</a><a class="nav-link" href="laboratorio.html">Laboratorio</a>
+</nav>
+</header>
+<main id="contenido"><div class="breadcrumb"><a href="index.html">← Inicio</a><span> / Denunciar fraude</span></div>
+
+
+
+
+
+
+<section aria-labelledby="denunciasTitulo" class="section" id="denuncias">
+<div class="section-heading"><div><span class="kicker">ORIENTACIÓN CIUDADANA</span><h2 id="denunciasTitulo">¿Dónde denunciar un fraude electrónico?</h2><p>Si recibiste un mensaje sospechoso o fuiste víctima de un posible delito informático en Colombia, utiliza canales oficiales. Esta plataforma educativa no recibe denuncias.</p></div></div>
+<div class="info-grid">
+<article class="info-panel"><h3>Policía Nacional · CAI Virtual</h3><p>Consulta los canales de atención y orientación sobre incidentes informáticos.</p><a class="btn btn-outline" href="https://caivirtual.policia.gov.co/" rel="noopener noreferrer" target="_blank">Visitar CAI Virtual ↗</a></article>
+<article class="info-panel"><h3>Fiscalía General de la Nación</h3><p>Accede al portal institucional para conocer las opciones oficiales de denuncia. Línea nacional desde celular: 122.</p><a class="btn btn-outline" href="https://www.fiscalia.gov.co/colombia/" rel="noopener noreferrer" target="_blank">Visitar Fiscalía ↗</a></article>
+<article class="info-panel"><h3>Contacta a tu entidad financiera</h3><p>Si compartiste claves o datos, comunícate inmediatamente con tu banco mediante su aplicación o sitio oficial, bloquea productos comprometidos y cambia contraseñas.</p><p><strong>Importante:</strong> nunca envíes claves, códigos de verificación ni datos bancarios mediante este prototipo.</p></article>
+</div>
+<p class="video-note">Conserva capturas, números de contacto, direcciones web y demás evidencias. Evita seguir enlaces recibidos en mensajes sospechosos. Verifica siempre los canales oficiales antes de presentar una denuncia.</p>
+</section>
+
+
+
+<div class="page-next"><a class="btn btn-outline" href="index.html">← Inicio</a><a class="btn btn-primary" href="encuesta.html">Encuesta →</a></div></main>
+<footer><div class="footer-brand">◈ RADAR ANTIFRAUDE</div><p>Prototipo académico de bajo nivel · Proyecto de Ingeniería I · UNAD · Grupo 429</p><p>Proyecto educativo independiente. Sin afiliación con entidades financieras. No se solicitan datos reales.</p><a href="index.html">Volver al inicio ↑</a></footer>
+<script>
+// YouTube necesita un origen HTTP(S) válido. Desde file:// evitamos el error 153
+// y mostramos una alternativa que siempre puede abrirse en YouTube.
+(function () {
+  const isLocalFile = window.location.protocol === 'file:';
+  document.querySelectorAll('.video-frame').forEach(function (frame) {
+    const player = frame.querySelector('iframe[data-video-id]');
+    const notice = frame.querySelector('.video-local-warning');
+    if (!player) return;
+    if (isLocalFile) {
+      player.hidden = true;
+      if (notice) notice.hidden = false;
+    } else {
+      const videoId = player.getAttribute('data-video-id');
+      player.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId);
+    }
+  });
+})();
+</script>
+</body>
+</html>
